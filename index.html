@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Konversi bilangan antar basis: Desimal, Biner, Oktal, Heksadesimal secara instan."/>
+  <meta property="og:title" content="Konversi Bilangan"/>
+  <meta property="og:description" content="Konversi DEC · BIN · OCT · HEX dengan mudah dan cepat."/>
+  <title>Konversi Bilangan</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<div class="card">
+
+  <div class="title">
+    <span class="icon">🔢</span>
+    <h1>Konversi Bilangan</h1>
+    <p>DEC · BIN · OCT · HEX</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-basis="10" onclick="setTab(this)">DEC<br><small>Basis 10</small></button>
+    <button class="tab" data-basis="2"  onclick="setTab(this)">BIN<br><small>Basis 2</small></button>
+    <button class="tab" data-basis="8"  onclick="setTab(this)">OCT<br><small>Basis 8</small></button>
+    <button class="tab" data-basis="16" onclick="setTab(this)">HEX<br><small>Basis 16</small></button>
+  </div>
+
+  <div class="input-wrap">
+    <input id="inp" type="text" placeholder="Masukkan nilai..." oninput="konversi()" autofocus/>
+  </div>
+  <div class="error" id="err"></div>
+
+  <div class="results">
+    <div class="result-item active-basis" id="box-dec" onclick="salin('dec')">
+      <div class="result-left">
+        <div class="badge badge-dec">10</div>
+        <div class="result-name">Desimal</div>
+      </div>
+      <div class="result-val" id="v-dec">—</div>
+    </div>
+    <div class="result-item" id="box-bin" onclick="salin('bin')">
+      <div class="result-left">
+        <div class="badge badge-bin">2</div>
+        <div class="result-name">Biner</div>
+      </div>
+      <div class="result-val" id="v-bin">—</div>
+    </div>
+    <div class="result-item" id="box-oct" onclick="salin('oct')">
+      <div class="result-left">
+        <div class="badge badge-oct">8</div>
+        <div class="result-name">Oktal</div>
+      </div>
+      <div class="result-val" id="v-oct">—</div>
+    </div>
+    <div class="result-item" id="box-hex" onclick="salin('hex')">
+      <div class="result-left">
+        <div class="badge badge-hex">16</div>
+        <div class="result-name">Heksadesimal</div>
+      </div>
+      <div class="result-val" id="v-hex">—</div>
+    </div>
+  </div>
+
+  <div class="copied-tip" id="tip">✓ Tersalin ke clipboard!</div>
+
+  <footer>
+    Klik hasil untuk menyalin · Dibuat dengan ❤️
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

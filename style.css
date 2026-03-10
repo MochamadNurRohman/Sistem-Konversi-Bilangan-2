@@ -1,0 +1,214 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ── CARD ── */
+.card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 32px 28px 24px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.2);
+  animation: fadeUp .4s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── TITLE ── */
+.title {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.title .icon {
+  font-size: 40px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.title h1 {
+  font-size: 21px;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.title p {
+  font-size: 12px;
+  color: #aaa;
+  letter-spacing: .1em;
+  margin-top: 4px;
+}
+
+/* ── TABS ── */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  background: #f4f4f8;
+  padding: 5px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.tab {
+  padding: 9px 4px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #aaa;
+  cursor: pointer;
+  transition: all .2s;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.tab small {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.tab.active {
+  background: #fff;
+  color: #667eea;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.15);
+}
+
+.tab:hover:not(.active) { color: #667eea; }
+
+/* ── INPUT ── */
+.input-wrap { margin-bottom: 8px; }
+
+input[type="text"] {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #eee;
+  border-radius: 12px;
+  font-size: 20px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  color: #1a1a2e;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+input[type="text"]:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102,126,234,0.1);
+}
+
+input[type="text"]::placeholder { color: #ccc; font-weight: 400; font-size: 15px; }
+
+.error {
+  font-size: 12px;
+  color: #e74c3c;
+  min-height: 20px;
+  margin-bottom: 14px;
+  padding-left: 4px;
+}
+
+/* ── RESULTS ── */
+.results { display: flex; flex-direction: column; gap: 10px; }
+
+.result-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: #f8f8fc;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: transform .2s, background .2s, border-color .2s;
+}
+
+.result-item:hover {
+  transform: translateX(4px);
+  background: #f0f0fa;
+}
+
+.result-item.active-basis {
+  background: #f0f0ff;
+  border-color: #667eea55;
+}
+
+.result-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.badge-dec { background: #fff3e0; color: #f57c00; }
+.badge-bin { background: #e8f5e9; color: #388e3c; }
+.badge-oct { background: #fce4ec; color: #c2185b; }
+.badge-hex { background: #e3f2fd; color: #1976d2; }
+
+.result-name { font-size: 12px; color: #999; font-weight: 500; }
+
+.result-val {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1a2e;
+  word-break: break-all;
+  text-align: right;
+  max-width: 55%;
+}
+
+/* ── COPY TIP ── */
+.copied-tip {
+  text-align: center;
+  font-size: 12px;
+  color: #667eea;
+  font-weight: 500;
+  margin-top: 12px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .3s, transform .3s;
+}
+
+.copied-tip.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── FOOTER ── */
+footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 11px;
+  color: #ccc;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 440px) {
+  .card { padding: 24px 18px 20px; }
+  .tab { font-size: 11px; }
+  .result-val { font-size: 14px; }
+}
