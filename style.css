@@ -43,7 +43,11 @@ body {
   font-weight: 700;
   color: #1a1a2e;
 }
-
+.title h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1a2e;
+}
 .title p {
   font-size: 12px;
   color: #aaa;
